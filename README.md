@@ -15,8 +15,8 @@ Use it for price monitoring, assortment tracking, competitor analysis, product r
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [IKEA Product API](#ikea-product-api) | `/v2/ikea/product` | 1 | Extract full IKEA product details from a product URL, including price, gallery, variants, dimensions, and breadcrumb. |
-| [IKEA Search API](#ikea-search-api) | `/v2/ikea/search` | 1 | Search IKEA products from a search URL and retrieve prices, ratings, dimensions, images, and pagination. |
+| [IKEA Product API](#ikea-product-api) | `/v2/ikea/product` | 100 | Extract full IKEA product details from a product URL, including price, gallery, variants, dimensions, and breadcrumb. |
+| [IKEA Search API](#ikea-search-api) | `/v2/ikea/search` | 100 | Search IKEA products from a search URL and retrieve prices, ratings, dimensions, images, and pagination. |
 
 ## Table of contents
 
@@ -49,7 +49,7 @@ pip install requests        # Python
 
 Extract full IKEA product details from a product URL, including price, gallery, variants, dimensions, and breadcrumb.
 
-`GET | POST https://api.piloterr.com/v2/ikea/product` · **1 credit per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/ikea/product` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -226,7 +226,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 Search IKEA products from a search URL and retrieve prices, ratings, dimensions, images, and pagination.
 
-`GET | POST https://api.piloterr.com/v2/ikea/search` · **1 credit per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/ikea/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -426,7 +426,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/ikea/product` **1**, `/v2/ikea/search` **1**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/ikea/product` **100**, `/v2/ikea/search` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
 
 ### What data does the IKEA API return?
 
