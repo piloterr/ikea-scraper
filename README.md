@@ -1,22 +1,22 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="IKEA Scraper API by Piloterr – scrape IKEA data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ikea-scraper"><img src="images/banner.png" alt="IKEA Scraper API by Piloterr – scrape IKEA data as JSON" width="100%"></a>
 </p>
 
 # IKEA Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=ikea-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr IKEA Scraper API** lets you extract public data from IKEA as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **IKEA Product API** — Extract full IKEA product details from a product URL, including price, gallery, variants, dimensions, and breadcrumb.
-- **IKEA Search API** — Search IKEA products from a search URL and retrieve prices, ratings, dimensions, images, and pagination.
+- **IKEA Product API** — Get one IKEA product from its URL: title, price, rating, images, dimensions, variants and category path as JSON.
+- **IKEA Search API** — Search IKEA products from a search URL of any country site and get names, prices, ratings, images and pagination as JSON.
 
 Use it for price monitoring, assortment tracking, competitor analysis, product research or catalog enrichment.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [IKEA Product API](#ikea-product-api) | `/v2/ikea/product` | 100 | Extract full IKEA product details from a product URL, including price, gallery, variants, dimensions, and breadcrumb. |
-| [IKEA Search API](#ikea-search-api) | `/v2/ikea/search` | 100 | Search IKEA products from a search URL and retrieve prices, ratings, dimensions, images, and pagination. |
+| [IKEA Product API](#ikea-product-api) | `/v2/ikea/product` | 100 | Get one IKEA product from its URL |
+| [IKEA Search API](#ikea-search-api) | `/v2/ikea/search` | 100 | Search IKEA products from a search URL of any country site and get names, prices, ratings, images and pagination as JSON. |
 
 ## Table of contents
 
@@ -33,7 +33,7 @@ Use it for price monitoring, assortment tracking, competitor analysis, product r
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=ikea-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## IKEA Product API
 
-Extract full IKEA product details from a product URL, including price, gallery, variants, dimensions, and breadcrumb.
+Get one IKEA product from its URL: title, price, rating, images, dimensions, variants and category path as JSON.
 
 `GET | POST https://api.piloterr.com/v2/ikea/product` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -55,7 +55,7 @@ Extract full IKEA product details from a product URL, including price, gallery, 
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Full IKEA product page URL. |
+| `query` | string | ✅ | Full ikea.com product page URL, with /p/ in its path. |
 
 ### Python example
 
@@ -92,12 +92,7 @@ type IkeaProduct = {
   measure?: string;
   category?: string;
   currency?: string;
-  variants?: {
-    id?: string;
-    url?: string;
-    name?: string;
-    image?: string;
-  }[];
+  variants?: unknown[];
   breadcrumb?: {
     url?: string;
     name?: string;
@@ -105,7 +100,6 @@ type IkeaProduct = {
   dimensions?: {
     depth?: string;
     width?: string;
-    height?: string;
   };
   description?: string;
   price_amount?: number;
@@ -147,30 +141,17 @@ Example response from the API reference, abridged — real values depend on the 
   "id": "30493939",
   "url": "https://www.ikea.com/fr/fr/p/gladhoejden-bureau-assis-debout-blanc-30493939/",
   "image": "https://www.ikea.com/fr/fr/images/products/gladhoejden-bureau-assis-debout-blanc__1159429_pe888476_s5.jpg",
-  "price": "149 €",
+  "price": "199 €",
   "title": "GLADHÖJDEN Bureau assis/debout, blanc, 100x60 cm",
   "images": [
     "https://www.ikea.com/fr/fr/images/products/gladhoejden-bureau-assis-debout-blanc__1159429_pe888476_s5.jpg",
     "https://www.ikea.com/fr/fr/images/products/gladhoejden-bureau-assis-debout-blanc__1159428_pe888477_s5.jpg"
   ],
-  "rating": 4.1,
+  "rating": 4,
   "measure": "100x60cm",
   "category": "Bureaux pour la maison",
   "currency": "€",
-  "variants": [
-    {
-      "id": "30493939",
-      "url": "https://www.ikea.com/fr/fr/p/gladhoejden-bureau-assis-debout-blanc-30493939/",
-      "name": "Blanc",
-      "image": "https://www.ikea.com/fr/fr/images/products/gladhoejden-bureau-assis-debout-blanc__1159429_pe888476_s5.jpg"
-    },
-    {
-      "id": "20541610",
-      "url": "https://www.ikea.com/fr/fr/p/gladhoejden-bureau-assis-debout-gris-clair-anthracite-20541610/",
-      "name": "Gris clair/anthracite",
-      "image": "https://www.ikea.com/fr/fr/images/products/gladhoejden-bureau-assis-debout-gris-clair-anthracite__1159426_pe888475_s5.jpg"
-    }
-  ],
+  "variants": [],
   "breadcrumb": [
     {
       "url": "https://www.ikea.com/fr/fr/cat/produits-products/",
@@ -182,13 +163,12 @@ Example response from the API reference, abridged — real values depend on the 
     }
   ],
   "dimensions": {
-    "depth": "100 cm",
-    "width": "10 kg",
-    "height": "60 cm"
+    "depth": "60 cm",
+    "width": "100 cm"
   },
-  "description": "Vous travaillez depuis la maison ? Ce bureau assis/debout permet de passer la journée bien installé. Grâce un vérin à gaz, le bureau mont…",
-  "price_amount": 149,
-  "reviews_count": 9
+  "description": "GLADHÖJDEN Bureau assis/debout - blanc 100x60 cm. Ce bureau assis/debout ne nécessite pas d'électricité ; il peut donc être placé n'impor…",
+  "price_amount": 199,
+  "reviews_count": 4
 }
 ```
 
@@ -196,35 +176,30 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `id` | string |  |
-| `url` | string |  |
-| `image` | string |  |
-| `price` | string |  |
-| `title` | string |  |
-| `images` | string[] |  |
-| `rating` | number |  |
-| `measure` | string |  |
-| `category` | string |  |
-| `currency` | string |  |
-| `variants[]` | object[] |  |
-| `variants[].id` | string |  |
-| `variants[].url` | string |  |
-| `variants[].name` | string |  |
-| `variants[].image` | string |  |
-| `breadcrumb[]` | object[] |  |
+| `id` | string | IKEA article number. |
+| `url` | string | Product page URL. |
+| `image` | string | Main image URL. |
+| `price` | string | Price as text with the currency sign. |
+| `title` | string | Product title. |
+| `images` | string[] | Gallery image URLs. |
+| `rating` | integer | Average customer rating. |
+| `measure` | string | Size written in centimetres, null when not found. |
+| `category` | string | Product category name. |
+| `currency` | string | Currency sign or code. |
+| `variants` | any[] | Other versions, each with name, url, id and image. |
+| `breadcrumb[]` | object[] | Category path, each level with name and url. |
 | `breadcrumb[].url` | string |  |
 | `breadcrumb[].name` | string |  |
-| `dimensions` | object |  |
+| `dimensions` | object | width, depth and height when found. |
 | `dimensions.depth` | string |  |
 | `dimensions.width` | string |  |
-| `dimensions.height` | string |  |
-| `description` | string |  |
-| `price_amount` | integer |  |
-| `reviews_count` | integer |  |
+| `description` | string | Product description text. |
+| `price_amount` | integer | Price as a number. |
+| `reviews_count` | integer | Number of customer reviews. |
 
 ## IKEA Search API
 
-Search IKEA products from a search URL and retrieve prices, ratings, dimensions, images, and pagination.
+Search IKEA products from a search URL of any country site and get names, prices, ratings, images and pagination as JSON.
 
 `GET | POST https://api.piloterr.com/v2/ikea/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -232,7 +207,7 @@ Search IKEA products from a search URL and retrieve prices, ratings, dimensions,
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Full IKEA search URL. |
+| `query` | string | ✅ | Full ikea.com search URL with country, language and a q parameter. Add page to the URL for further pages. |
 
 ### Python example
 
@@ -362,7 +337,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `results[]` | object[] |  |
+| `results[]` | object[] | Products of the page: id, title, subtitle, measure, price, price_amount, currency, rating, reviews_count, url, image and online_sellable. |
 | `results[].id` | string |  |
 | `results[].url` | string |  |
 | `results[].image` | string |  |
@@ -375,7 +350,7 @@ Example response from the API reference, abridged — real values depend on the 
 | `results[].price_amount` | number |  |
 | `results[].reviews_count` | integer |  |
 | `results[].online_sellable` | boolean |  |
-| `pagination` | object |  |
+| `pagination` | object | current, total_pages, total_count, per_page (results returned), has_next_page, next (page number) and next_url. |
 | `pagination.next` | integer |  |
 | `pagination.current` | integer |  |
 | `pagination.next_url` | string |  |
@@ -411,7 +386,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — IKEA plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — IKEA plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=ikea-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -427,7 +402,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/ikea/product` **100**, `/v2/ikea/search` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/ikea/product` **100**, `/v2/ikea/search` **100**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=ikea-scraper) for plans.
 
 ### What data does the IKEA API return?
 
@@ -466,20 +441,20 @@ Use Piloterr from your own language with a typed client:
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=ikea-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=ikea-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ikea-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ikea-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>IKEA is a trademark of its respective owner. This repository is not affiliated with or endorsed by IKEA. Examples are released under the MIT license.</sub>
